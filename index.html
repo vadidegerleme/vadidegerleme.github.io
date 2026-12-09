@@ -121,9 +121,9 @@ input:hover,select:hover{border-color:#c9cede}input:focus,select:focus{outline:n
 <section data-view="ana-sayfa">
   <div class="hero"><div class="wrap hgrid">
     <div>
-      <div class="chip"><b>Yeni</b> Tokat'a özel veri tabanlı değerleme</div>
-      <h1>Evinizin gerçek değerini 1 dakikada öğrenin</h1>
-      <p class="intro">Yüzlerce güncel ilan ve Vadi Emlak portföyü ile karşılaştırılan, mahalle mahalle hesaplanan ücretsiz online değerleme.</p>
+      <div class="chip"><i class="cdot" aria-hidden="true"></i>Tokat için veri tabanlı ev değerleme</div>
+      <h1>Evinizin gerçek değerini 1&nbsp;dakikada öğrenin</h1>
+      <p class="intro">Güncel ilanlar ve Vadi Emlak portföyüyle karşılaştırılan, mahalle bazında hesaplanan ücretsiz online değerleme.</p>
       <div class="trust"><span><svg class="ico"><use href="#i-check"/></svg>Ücretsiz, üyeliksiz</span><span><svg class="ico"><use href="#i-check"/></svg>Emsal araştırmalı</span><span><svg class="ico"><use href="#i-check"/></svg>Uzman ekspertiz desteği</span></div>
     </div>
     <div style="position:relative;padding:14px 0 14px 14px">
@@ -224,6 +224,22 @@ p.dn{background:none;padding:0;font-size:13px}
 .empty{padding:34px 26px;text-align:center;color:var(--mut)}.empty .ic{width:56px;height:56px;border-radius:16px;margin:0 auto 14px;background:var(--redbg);color:var(--red);display:grid;place-items:center}
 
 
+
+/* Tur 1: karşılama alanı + form okunabilirliği */
+.chip{padding:7px 14px;gap:9px;letter-spacing:.01em}.chip .cdot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(225,10,10,.22);flex:none}
+.hero h1{font-size:clamp(34px,4.4vw,54px);line-height:1.06;letter-spacing:-.025em;text-wrap:balance;max-width:15ch;margin-bottom:18px}
+.hero .intro{font-size:17.5px;line-height:1.6;max-width:48ch;margin-bottom:24px}
+.trust{gap:8px 20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);max-width:560px}
+.form .fs{gap:16px}.form .fs .g2,.form .fs .g3{gap:14px 14px}
+.form .fs h3{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:0}
+.form label{gap:7px}
+@media(max-width:560px){
+ .hero .intro{font-size:16.5px}.hero h1{max-width:none}
+ .hero .rbars{display:none}
+ .form .g2{grid-template-columns:minmax(0,1fr)}
+ .form .wm{grid-column:1/-1}
+ .form .fs{padding:18px 16px}
+}
 /* Sonraki adım seçimi */
 html{scroll-padding-top:calc(var(--hdrH,72px) + 12px)}
 #nstep[hidden],#sf[hidden],#lf[hidden]{display:none}
@@ -299,28 +315,28 @@ html{scroll-padding-top:calc(var(--hdrH,72px) + 12px)}
     <div class="vgrid">
       <form class="form" id="vf" autocomplete="off" onsubmit="return false">
         <div class="fs"><h3><i>1</i>Konum</h3>
-          <div class="g2"><label>İlçe<select id="ilceSel"><option value="Merkez">Merkez</option><option value="Turhal">Turhal (beta)</option><option value="Erbaa">Erbaa (beta)</option></select></label><label>Mahalle<select id="mah"></select></label></div>
+          <div class="g2 fkonum"><label>İlçe<select id="ilceSel"><option value="Merkez">Merkez</option><option value="Turhal">Turhal (beta)</option><option value="Erbaa">Erbaa (beta)</option></select></label><label>Mahalle<select id="mah"></select></label></div>
         </div>
         <div class="fs"><h3><i>2</i>Daire</h3>
           <div class="g3"><label>Oda sayısı<select id="oda"><option value="1">1+0</option><option value="1.5">1+1</option><option value="1.6">2+0</option><option value="2">2+1</option><option value="3" selected>3+1</option><option value="4">4+1</option><option value="5">5+1 ve üstü</option></select></label>
           <label>Brüt m²<input id="m2" type="number" inputmode="numeric" min="25" max="450" value="130"></label>
-          <label>Net m²<input id="net" type="number" inputmode="numeric" min="20" max="400" placeholder="İsteğe bağlı"></label></div>
-          <div class="g3"><label>Banyo<select id="banyo"><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select></label>
-          <label>Balkon<select id="balkon"><option value="0">Yok</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3+</option></select></label>
-          <label>Daire tipi<select id="tip"><option value="normal">Normal</option><option value="dubleks">Dubleks</option><option value="ters">Ters dubleks</option></select></label></div>
+          <label class="wm">Net m² (isteğe bağlı)<input id="net" type="number" inputmode="numeric" min="20" max="400" placeholder="örn. 110"></label></div>
+          <div class="g3"><label>Banyo sayısı<select id="banyo"><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select></label>
+          <label>Balkon sayısı<select id="balkon"><option value="0">Yok</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3+</option></select></label>
+          <label class="wm">Daire tipi<select id="tip"><option value="normal">Normal</option><option value="dubleks">Dubleks</option><option value="ters">Ters dubleks</option></select></label></div>
         </div>
         <div class="fs"><h3><i>3</i>Bina ve kat</h3>
-          <div class="g3"><label>Bina yaşı<input id="yas" type="number" inputmode="numeric" min="0" max="80" value="10"></label>
+          <div class="g3"><label>Bina yaşı (yıl)<input id="yas" type="number" inputmode="numeric" min="0" max="80" value="10"></label>
           <label>Bulunduğu kat<select id="kat"><option value="-1">Bodrum</option><option value="-0.5">Bahçe katı</option><option value="0">Giriş</option><option value="0.5">Yüksek giriş</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10+</option></select></label>
-          <label>Bina kat sayısı<input id="topkat" type="number" inputmode="numeric" min="1" max="30" value="5"></label></div>
+          <label class="wm">Binadaki kat sayısı<input id="topkat" type="number" inputmode="numeric" min="1" max="30" value="5"></label></div>
           <div class="g2"><label>Asansör<select id="asansor"><option value="1">Var</option><option value="0">Yok</option></select></label>
           <label>Isınma<select id="isinma"><option value="kombi">Doğalgaz kombi</option><option value="merkezi">Merkezi / pay ölçer</option><option value="yerden">Yerden ısıtma</option><option value="soba">Soba</option><option value="klima">Klima / elektrik</option></select></label></div>
         </div>
-        <div class="fs"><h3><i>4</i>Cephe ve konum</h3>
+        <div class="fs"><h3><i>4</i>Cephe ve çevre</h3>
           <div class="sub">Dairenin baktığı yönler</div>
           <div class="chips" id="cephe"></div>
           <div class="g2"><label>Manzara<select id="manzara"><option value="0">Yok</option><option value="sehir">Şehir manzarası</option><option value="dag">Dağ / doğa</option><option value="kale">Kale / tarihi</option></select></label>
-          <label>Konum<select id="cadde"><option value="0">Sokak içi</option><option value="cadde">Cadde üzeri</option><option value="gurultu">Gürültülü ana yol</option></select></label></div>
+          <label>Cadde / sokak<select id="cadde"><option value="0">Sokak içi</option><option value="cadde">Cadde üzeri</option><option value="gurultu">Gürültülü ana yol</option></select></label></div>
         </div>
         <div class="fs"><h3><i>5</i>Durum ve olanaklar</h3>
           <div class="g2"><label>İç durum<select id="durum"><option value="0">Bakımlı, oturuma hazır</option><option value="yeni">Yeni tadilatlı / lüks</option><option value="kotu">Tadilat gerektiriyor</option></select></label>
@@ -328,9 +344,9 @@ html{scroll-padding-top:calc(var(--hdrH,72px) + 12px)}
           <div class="chips" id="olanak"></div>
         </div>
         <div class="fs"><h3><i>6</i>Tapu ve yasal durum</h3>
-          <div class="g3"><label>Tapu<select id="tapu"><option value="km">Kat mülkiyeti</option><option value="ki">Kat irtifakı</option><option value="hisse">Hisseli tapu</option></select></label>
+          <div class="g3"><label class="wm">Tapu türü<select id="tapu"><option value="km">Kat mülkiyeti</option><option value="ki">Kat irtifakı</option><option value="hisse">Hisseli tapu</option></select></label>
           <label>İskân<select id="iskan"><option value="1">Var</option><option value="0">Yok</option></select></label>
-          <label>Krediye uygun<select id="kredi"><option value="1">Evet</option><option value="0">Hayır</option></select></label></div>
+          <label>Krediye uygun mu?<select id="kredi"><option value="1">Evet</option><option value="0">Hayır</option></select></label></div>
         </div>
         <button class="btn" id="calc" type="button">Değerimi hesapla <svg class="ico"><use href="#i-arrow"/></svg></button>
       </form>
