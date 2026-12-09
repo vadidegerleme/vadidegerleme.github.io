@@ -272,6 +272,7 @@ html{scroll-padding-top:calc(var(--hdrH,72px) + 12px)}
 .fx small{display:block;margin-top:4px;font-size:13px;color:var(--mut);line-height:1.4}
 .rmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .rmeta div{display:grid;gap:2px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.rmeta span{font-size:12.5px;color:var(--mut)}.rmeta b{font-size:14px}
+.rshare{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.sharebtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:border-color .15s}.sharebtn:hover{border-color:var(--ink2)}.sharebtn .ico{width:18px;height:18px;color:var(--red)}.sharemsg{font-size:14px;color:var(--ok);font-weight:600}.sharemsg:empty{display:none}.sharetxt{display:block;width:100%;min-height:150px;margin-top:6px;font-size:14px;color:var(--ink)}
 .rdisc{margin:0;font-size:13px;color:var(--mut);line-height:1.5}
 /* Ekspertiz CTA */
 .leadf.xcta{border:0;background:linear-gradient(180deg,#fff,var(--s1));box-shadow:var(--sh);outline:1px solid var(--line);padding:22px;gap:14px}
@@ -750,15 +751,19 @@ function run(){
      <div class="fxg">${L.map(l=>`<div class="fx ${fxc(l[2])}"><div class="fxt"><b>${l[0]}</b>${l[2]}</div>${l[1]?`<small>${l[1]}</small>`:''}</div>`).join('')}</div>
     </section>
     <div class="rmeta"><div><span>Değerleme tarihi</span><b>${today}</b></div><div><span>Veri kaynakları son başarılı güncelleme</span><b>${esc(VT)}</b></div>${D.sv?`<div><span>Gerçek satış verileriyle bölgesel kalibrasyon</span><b>${D.sv.n} satış · ${esc(D.sv.donem)}</b></div>`:''}</div>
+    <div id="shareSlot"></div>
     <p class="rdisc">Bu online değerleme bilgi amaçlıdır ve SPK lisanslı değerleme raporu yerine geçmez. Kesin değer için ücretsiz ekspertiz isteyebilirsiniz.</p>
    </div></div>`;
+  $('#shareSlot').replaceWith(shareRow);if(shareRow.dataset.sig!==String(pt)){shareRow.dataset.sig=String(pt);shareRow.querySelector('#shareMsg').textContent=''}
   $('#nstep').hidden=false;nsShow(nsCur);shown=true;
   $('#spP').textContent=fmt(pt);$('#spH').textContent=fmt(pt*(1-AYAR.hizliSatis));
   try{localStorage.setItem('vd_form2',JSON.stringify(Object.fromEntries([...document.querySelectorAll('#vf select,#vf input[type=number]')].map(e=>[e.id,e.value]))))}catch(e){}
 }
 try{const s=JSON.parse(localStorage.getItem('vd_form2')||'null');if(s&&s.ilceSel&&D.il[s.ilceSel]){$('#ilceSel').value=s.ilceSel;fillMah()}if(s)Object.entries(s).forEach(([k,v])=>{const e=document.getElementById(k);if(e&&v!=null&&!(k==='mah'&&!ALL.includes(v)))e.value=v})}catch(e){}
 $('#calc').addEventListener('click',()=>{run();if(innerWidth<960)$('#res').scrollIntoView({behavior:'smooth'})});
-$('#vf').addEventListener('change',()=>{if(shown)run()});$('#vf').addEventListener('input',()=>{if(shown)run()});
+// Aynı değerlerle ikinci kez çizim yapılmaz: alandan çıkarken (change) rapor gereksiz yenilenip raporun içindeki butona dokunuş kaybolmasın
+const vfSig=()=>[...document.querySelectorAll('#vf select,#vf input')].map(e=>e.type==='checkbox'?e.checked:e.value).join('|');let vfLast='';
+$('#vf').addEventListener('change',()=>{if(shown&&vfSig()!==vfLast){run();vfLast=vfSig()}});$('#vf').addEventListener('input',()=>{if(shown){run();vfLast=vfSig()}});
 $('#lGo').addEventListener('click',()=>{
   if(!last)run();const ad=$('#lAd').value.trim(),tel=$('#lTel').value.trim(),m=$('#lMsg');
   if(!ad||tel.replace(/\D/g,'').length<10){m.innerHTML='<p class="dn small">Lütfen adınızı ve geçerli bir telefon numarası yazın.</p>';return}
@@ -773,6 +778,21 @@ function nsShow(f){nsCur=f;$('#sf').hidden=f!=='sf';$('#lf').hidden=f!=='lf';$$(
 $$('#nstep [data-f]').forEach(b=>b.addEventListener('click',()=>{nsShow(b.dataset.f);$('#'+b.dataset.f).scrollIntoView({behavior:'smooth',block:'start'})}));
 [['sAd','lAd'],['sTel','lTel']].forEach(([a,b])=>{$('#'+a).addEventListener('input',()=>{$('#'+b).value=$('#'+a).value});$('#'+b).addEventListener('input',()=>{$('#'+a).value=$('#'+b).value})});
 $('#sKvkk').addEventListener('change',()=>{$('#lKvkk').checked=$('#sKvkk').checked});$('#lKvkk').addEventListener('change',()=>{$('#sKvkk').checked=$('#lKvkk').checked});
+/* Sonucunu paylaş — yalnızca rapor bilgileri; ad, telefon ve form bilgileri eklenmez */
+const SITE_URL='https://vadidegerleme.github.io';
+function shareText(){const r=last,x=r.x;
+  const katT=x.kat<=-1?'Bodrum':x.kat===-0.5?'Bahçe katı':x.kat===0?'Giriş kat':x.kat===0.5?'Yüksek giriş':x.kat+'. kat';
+  const tarih=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+  return `Vadi Değerleme ile evimin tahmini değeri\n📍 ${x.mah}, ${x.il==='Merkez'?'Tokat Merkez':x.il+', Tokat'}\n🏠 ${x.odaT} · ${x.m2} m² brüt · ${x.yas<=1?'Sıfır bina':x.yas+' yaşında'} · ${katT}\n\nTahmini piyasa değeri: ${fmt(r.pt)}\nDeğer aralığı: ${fmt(r.lo)} – ${fmt(r.hi)}\nHızlı satış fiyatı (kısa sürede satış): ${fmt(r.pt*(1-AYAR.hizliSatis))}\n\nDeğerleme tarihi: ${tarih}. Bilgi amaçlı online tahmindir.\nSen de evinin değerini öğren: ${SITE_URL}`}
+function copyText(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
+  return new Promise((ok,no)=>{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:-9999px;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok():no()})}
+async function shareRes(){if(!last)return;const t=shareText(),m=$('#shareMsg');m.textContent='';
+  if(navigator.share){try{await navigator.share({title:'Vadi Değerleme sonucu',text:t});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await copyText(t);m.textContent='Sonuç panoya kopyalandı; istediğiniz uygulamaya yapıştırabilirsiniz.'}
+  catch(e){m.innerHTML='Otomatik kopyalanamadı. Metni seçip kopyalayın:<textarea readonly class="sharetxt">'+esc(t)+'</textarea>'}}
+// Paylaş satırı bir kez oluşturulur ve her yeniden çizimde rapora geri takılır (form alanından çıkarken rapor yenilense de dokunuş kaybolmaz)
+const shareRow=document.createElement('div');shareRow.className='rshare';shareRow.innerHTML=`<button type="button" class="sharebtn" id="shareBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Sonucunu paylaş</button><span class="sharemsg" id="shareMsg" aria-live="polite"></span>`;
+shareRow.querySelector('#shareBtn').addEventListener('click',shareRes);
 function lbl(id){const e=$('#'+id);return e.options[e.selectedIndex].text}
 function daireText(t){const kat=t.kat<=-1?'Bodrum':t.kat===-0.5?'Bahçe katı':t.kat===0?'Giriş':t.kat===0.5?'Yüksek giriş':t.kat+'. kat';
  return `Daire: ${t.mah} / ${t.il}, ${t.odaT}, ${t.m2} m² brüt${t.net?' / '+t.net+' m² net':''}\nBina: ${t.yas} yaşında, ${kat} / ${t.top} katlı, asansör ${t.asansor?'var':'yok'}\nBalkon: ${lbl('balkon')}, Banyo: ${lbl('banyo')}, Tip: ${lbl('tip')}\nCephe: ${t.cephe.join(', ')||'-'} · Manzara: ${lbl('manzara')} · Konum: ${lbl('cadde')}\nIsınma: ${lbl('isinma')} · Otopark: ${lbl('otopark')} · Durum: ${lbl('durum')}\nTapu: ${lbl('tapu')} · İskân: ${lbl('iskan')} · Krediye uygun: ${lbl('kredi')}${t.ol.length?'\nOlanaklar: '+t.ol.map(k=>({site:'Site içinde',havuz:'Havuz',guvenlik:'Güvenlik',esyali:'Eşyalı'})[k]).join(', '):''}`}
