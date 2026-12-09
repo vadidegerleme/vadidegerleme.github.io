@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vadi Değerleme</title>
+<title>Tokat Ev Değerleme | Mahalle Fiyatları - Vadi Değerleme</title>
 <meta name="claude:search" content="Tokat için veri tabanlı çevrimiçi ev değerleme ve emlak fiyat endeksi web sitesi. Ziyaretçi dairesinin mahalle, metrekare, kat, cephe, ısınma ve tapu bilgilerini girip tahmini piyasa değerini ve emsal araştırma özetini görür, mahalle mahalle m² fiyatlarını inceler ve ücretsiz ekspertiz ister. Koyu lacivert hero, beyaz kartlar ve kırmızı vurgularla modern bir fintech / proptech portalı görünümünde.">
 <meta name="description" content="Tokat'ta evinizin değerini 1 dakikada öğrenin. Güncel piyasa verisi, mahalle mahalle m² fiyatları ve ücretsiz ekspertiz.">
 <meta name="theme-color" content="#0b1020">
@@ -932,7 +932,7 @@ function mdet(m){
 $('#ftab tbody').innerHTML=[['Sıfır bina (6–10 yaşa göre)',D.y['0-1 (sıfır)']],['11–20 yaş bina',D.y['11-20']],['21 yaş ve üstü bina',D.y['21+']],['Giriş / yüksek giriş katı (ara kata göre)',D.k['Giriş/Yüksek giriş']],['Bodrum / bahçe katı',D.k['Bodrum/Bahçe']],['70 m² altı daire (m² başına)',D.s['<70']],['200 m² üstü daire (m² başına)',D.s['200+']]].map(r=>`<tr><td>${r[0]}</td><td class="r">${eff(r[1])}</td></tr>`).join('');
 /* router */
 const VIEWS=['ilan-pahali-mi','butceme-gore','ana-sayfa','degerini-ogren','ev-fiyatlari','nasil-hesapliyoruz','danisman-bul','hakkimizda','gizlilik'];
-const TITLES={'ana-sayfa':'Vadi Değerleme · Tokat ev değerleme ve fiyat endeksi','degerini-ogren':'Evimin değeri ne? · Vadi Değerleme','ev-fiyatlari':'Tokat Merkez ev fiyatları · Vadi Değerleme','butceme-gore':'Bütçeme göre ev bul · Vadi Değerleme','ilan-pahali-mi':'Bu ilan pahalı mı? · Vadi Değerleme','nasil-hesapliyoruz':'Değeri nasıl hesaplıyoruz? · Vadi Değerleme','danisman-bul':'Danışman bul · Vadi Değerleme','hakkimizda':'Hakkımızda · Vadi Değerleme','gizlilik':'KVKK aydınlatma metni · Vadi Değerleme'};
+const TITLES={'ana-sayfa':'Tokat Ev Değerleme | Mahalle Fiyatları - Vadi Değerleme','degerini-ogren':'Evimin değeri ne? · Vadi Değerleme','ev-fiyatlari':'Tokat Merkez ev fiyatları · Vadi Değerleme','butceme-gore':'Bütçeme göre ev bul · Vadi Değerleme','ilan-pahali-mi':'Bu ilan pahalı mı? · Vadi Değerleme','nasil-hesapliyoruz':'Değeri nasıl hesaplıyoruz? · Vadi Değerleme','danisman-bul':'Danışman bul · Vadi Değerleme','hakkimizda':'Hakkımızda · Vadi Değerleme','gizlilik':'KVKK aydınlatma metni · Vadi Değerleme'};
 function route(){
   let h=decodeURIComponent(location.hash.slice(1))||'ana-sayfa',view=h;
   if(h.startsWith('mahalle-')){const m=ALL.find(x=>'mahalle-'+slug(x)===h);if(m){view='mahalle';mdet(m)}else view='ev-fiyatlari'}
