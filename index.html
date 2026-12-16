@@ -23,9 +23,9 @@
 /* VOICE: kurumsal, güven veren proptech; az söz, net rakam
    IDEA: değerleme raporu — hero'da canlı örnek rapor kartı, sayfalarda rapor dili
    PICTURE: koyu lacivert zemin üstünde yüzen beyaz rapor kartı ve mahalle bar grafiği
-   COLOUR and TYPE: lacivert #0b1020, beyaz/açık gri yüzeyler, Vadi kırmızısı #c8202a, başarı yeşili; Plus Jakarta Sans
+   COLOUR and TYPE: lacivert #0b1020, beyaz/açık gri yüzeyler, Vadi kırmızısı #e10a0a (yalnızca marka ve ana eylem), başarı yeşili; Plus Jakarta Sans
    LAYOUT: sticky şeffaf menü, koyu hero + arama, açık bölümler, koyu CTA ve footer */
-:root{color-scheme:light;--bg:#ffffff;--s1:#f6f7fb;--s2:#eef0f6;--card:#ffffff;--ink:#0b1020;--ink2:#344054;--mut:#667085;--line:#e4e7ef;--red:#e10a0a;--red2:#f52a2a;--redbg:#fdecee;--ok:#0f8a5f;--okbg:#e7f6ef;--navy:#0b1020;--navy2:#141b33;--sh:0 1px 2px rgba(16,24,40,.06),0 12px 32px -12px rgba(16,24,40,.18);--r:16px}
+:root{color-scheme:light;/* yüzeyler ve metin */--bg:#ffffff;--s1:#f6f7fb;--s2:#eef0f6;--card:#ffffff;--ink:#0b1020;--ink2:#344054;--mut:#667085;--line:#e4e7ef;--line2:#cfd4df;/* kurumsal: lacivert ana renk, Vadi kırmızısı yalnızca marka ve ana eylem */--navy:#0b1020;--navy2:#141b33;--navy3:#1e2a4a;--navybg:#eef1f8;--red:#e10a0a;--red2:#c4080f;--redbg:#fdecee;/* anlam renkleri */--ok:#0f8a5f;--okbg:#e7f6ef;--warn:#b54708;--warnbg:#fef4e6;--focus:#2f6fde;/* yazı ölçeği */--fs-xs:12px;--fs-sm:13px;--fs-md:15px;--fs-base:16px;--fs-lg:18px;--fs-xl:20px;--fs-2xl:clamp(22px,2.4vw,26px);--fs-3xl:clamp(26px,3vw,38px);--fs-4xl:clamp(34px,4.6vw,56px);/* boşluk ölçeği (4 px tabanlı) */--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--sp-10:40px;--sp-12:48px;/* köşe ve gölge */--r-sm:10px;--r-md:12px;--r:16px;--r-lg:20px;--r-xl:24px;--r-pill:999px;--sh-1:0 1px 2px rgba(16,24,40,.05);--sh:0 1px 2px rgba(16,24,40,.06),0 12px 32px -12px rgba(16,24,40,.18);--sh-3:0 24px 60px -24px rgba(16,24,40,.35);--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -122,12 +122,13 @@ input:hover,select:hover{border-color:#c9cede}input:focus,select:focus{outline:n
   <div class="hero"><div class="wrap hgrid">
     <div>
       <div class="chip"><i class="cdot" aria-hidden="true"></i>Tokat için veri tabanlı ev değerleme</div>
-      <h1>Evinizin gerçek değerini 1&nbsp;dakikada öğrenin</h1>
-      <p class="intro">Güncel ilanlar ve Vadi Emlak portföyüyle karşılaştırılan, mahalle bazında hesaplanan ücretsiz online değerleme.</p>
+      <h1>Evinizin tahmini değerini 1&nbsp;dakikada görün</h1>
+      <p class="intro">Tokat'taki güncel ilanlar ve Vadi Emlak verileriyle mahalle bazında hesaplanan, ücretsiz ve bilgi amaçlı bir değer aralığı.</p>
       <div class="trust"><span><svg class="ico"><use href="#i-check"/></svg>Ücretsiz, üyeliksiz</span><span><svg class="ico"><use href="#i-check"/></svg>Emsal araştırmalı</span><span><svg class="ico"><use href="#i-check"/></svg>Uzman ekspertiz desteği</span></div>
     </div>
     <div style="position:relative;padding:14px 0 14px 14px">
       <div class="report" id="heroReport"></div>
+      <p class="rnote">Örnek hesaplama: Karşıyaka'da 8 yaşında, ara katta, 3+1, 130&nbsp;m² bir daire. Değerler güncel veriyle hesaplanır; çubuklar fiyat seviyesi yakın mahallelerin ortalama m² fiyatını gösterir.</p>
       <div class="float2"><svg class="ico" style="color:var(--red)"><use href="#i-chart"/></svg><span><b class="num" id="heroAvg"></b>Tokat Merkez ort. m²</span></div>
     </div>
   </div></div>
@@ -145,11 +146,11 @@ input:hover,select:hover{border-color:#c9cede}input:focus,select:focus{outline:n
   <div class="wrap" style="padding-top:28px"><div class="stats" id="stats"></div></div>
 
   <div class="band"><div class="wrap">
-    <div class="sec-h"><div class="eyebrow">Nasıl çalışır?</div><h2>Üç adımda dairenizin değeri</h2><p>Tahmin değil, veri. Her sonuç, dairenize en çok benzeyen gerçek kayıtlarla karşılaştırılarak hesaplanır.</p></div>
+    <div class="sec-h"><div class="eyebrow">Nasıl çalışır?</div><h2>Üç adımda tahmini değer</h2><p>Dairenizin bilgileri, en çok benzeyen kayıtlarla karşılaştırılır; sonuç bir değer aralığı olarak gösterilir.</p></div>
     <div class="steps3">
-      <div class="st"><div class="ic"><svg class="ico"><use href="#i-home"/></svg></div><h3>Dairenizi tanımlayın</h3><p>Mahalle, m², kat, cephe, ısınma, tapu… Ne kadar detay, o kadar isabet.</p></div>
-      <div class="st"><div class="ic"><svg class="ico"><use href="#i-db"/></svg></div><h3>Emsaller taranır</h3><p>Mahallenizdeki ve benzer mahallelerdeki daireler arasından en yakın 12 emsal seçilir.</p></div>
-      <div class="st"><div class="ic"><svg class="ico"><use href="#i-calc"/></svg></div><h3>Raporunuzu alın</h3><p>Değer aralığı, m² fiyatı ve fiyatı etkileyen her faktör, tek ekranda.</p></div>
+      <div class="st"><div class="ic"><svg class="ico"><use href="#i-home"/></svg></div><h3>Dairenizi tanımlayın</h3><p>Mahalle, oda sayısı ve m² ile başlayın; ayrıntı ekledikçe tahmin netleşir.</p></div>
+      <div class="st"><div class="ic"><svg class="ico"><use href="#i-db"/></svg></div><h3>Benzer daireler bulunur</h3><p>Mahallenizde ve fiyat seviyesi yakın mahallelerde en benzer kayıtlar seçilir.</p></div>
+      <div class="st"><div class="ic"><svg class="ico"><use href="#i-calc"/></svg></div><h3>Değer aralığını görün</h3><p>Piyasa fiyatı, değer aralığı ve fiyatı etkileyen faktörler tek ekranda.</p></div>
     </div>
   </div></div>
 
@@ -161,9 +162,9 @@ input:hover,select:hover{border-color:#c9cede}input:focus,select:focus{outline:n
   <div class="band"><div class="wrap">
     <div class="sec-h"><div class="eyebrow">Neden Vadi Değerleme?</div><h2>Tokat'ı bilen veri, sahayı bilen ekip</h2></div>
     <div class="steps3 nonum">
-      <div class="fcard st" style="--x:0"><div class="ic"><svg class="ico"><use href="#i-pin"/></svg></div><h3>Mahalle bazında</h3><p>Şehir ortalaması değil; her mahallenin kendi fiyat seviyesi, bina yaşı ve kat etkisinden arındırılarak hesaplanır.</p></div>
-      <div class="fcard st"><div class="ic"><svg class="ico"><use href="#i-bolt"/></svg></div><h3>Anında ve ücretsiz</h3><p>Üyelik, ödeme, bekleme yok. Bilgileri girin, sonuç her değişiklikte anında güncellensin.</p></div>
-      <div class="fcard st"><div class="ic"><svg class="ico"><use href="#i-shield"/></svg></div><h3>Uzman güvencesi</h3><p>Online tahminin ötesi için Vadi Emlak'ın 3 ofis ve 20 kişilik ekibi ücretsiz yerinde ekspertiz yapar.</p></div>
+      <div class="fcard st" style="--x:0"><div class="ic"><svg class="ico"><use href="#i-pin"/></svg></div><h3>Mahalle bazında</h3><p>Şehir ortalaması yerine mahallenizin kendi fiyat seviyesi esas alınır.</p></div>
+      <div class="fcard st"><div class="ic"><svg class="ico"><use href="#i-bolt"/></svg></div><h3>Anında ve ücretsiz</h3><p>Üyelik ve ödeme yok; sonuç, bilgileri değiştirdiğiniz anda güncellenir.</p></div>
+      <div class="fcard st"><div class="ic"><svg class="ico"><use href="#i-shield"/></svg></div><h3>Uzman güvencesi</h3><p>Daha kesin bir değer için Vadi Emlak'ın 3 ofisteki 20 kişilik ekibi ücretsiz yerinde ekspertiz yapar.</p></div>
     </div>
   </div></div>
 
@@ -175,7 +176,7 @@ input:hover,select:hover{border-color:#c9cede}input:focus,select:focus{outline:n
   <div class="band"><div class="wrap">
     <div class="sec-h"><div class="eyebrow">Sık sorulanlar</div><h2>Merak edilenler</h2></div>
     <div class="faq">
-      <details><summary>Tahmin ne kadar doğru?</summary><p>Tokat Merkez'de veri yoğun mahallelerde sonuçlar genellikle ±%10–15 aralığındadır. Aralık, emsal sayısına göre otomatik daralır veya genişler. Kesin değer için yerinde ekspertiz öneririz.</p></details>
+      <details><summary>Tahmin ne kadar doğru?</summary><p>Tokat Merkez'de veri yoğun mahallelerde sonuçlar genellikle ±%10–15 aralığındadır. Aralık, emsal sayısına göre otomatik daralır veya genişler. Daha kesin bir değer için yerinde ekspertiz öneririz.</p></details>
       <details><summary>Piyasa fiyatı ile hızlı satış fiyatı arasındaki fark nedir?</summary><p>Piyasa fiyatı, dairenizin normal satış süresinde alıcı bulabileceği gerçekçi değerdir. Hızlı satış fiyatı ise piyasa fiyatının %20 altıdır; acil nakit ihtiyacı gibi durumlarda daireyi kısa sürede satmak için önerilen seviyedir.</p></details>
       <details><summary>Ücretli mi, üye olmam gerekiyor mu?</summary><p>Hayır. Değerleme tamamen ücretsizdir ve üyelik gerektirmez.</p></details>
       <details><summary>Girdiğim bilgiler kaydediliyor mu?</summary><p>Hayır. Hesaplama tarayıcınızda yapılır. Yalnızca ekspertiz talep ederseniz ad ve telefonunuz, onayınızla danışmana iletilir.</p></details>
@@ -315,22 +316,26 @@ html{scroll-padding-top:calc(var(--hdrH,72px) + 12px)}
   <div class="wrap" style="padding-bottom:clamp(48px,7vw,96px)">
     <div class="vgrid">
       <form class="form" id="vf" autocomplete="off" onsubmit="return false">
-        <div class="fs"><h3><i>1</i>Konum</h3>
+        <div class="fs ftemel"><h3><i>1</i>Konum</h3>
           <div class="g2 fkonum"><label>İlçe<select id="ilceSel"><option value="Merkez">Merkez</option><option value="Turhal">Turhal (beta)</option><option value="Erbaa">Erbaa (beta)</option></select></label><label>Mahalle<select id="mah"></select></label></div>
         </div>
-        <div class="fs"><h3><i>2</i>Daire</h3>
+        <div class="fs ftemel"><h3><i>2</i>Daire ve bina</h3>
           <div class="g3"><label>Oda sayısı<select id="oda"><option value="1">1+0</option><option value="1.5">1+1</option><option value="1.6">2+0</option><option value="2">2+1</option><option value="3" selected>3+1</option><option value="4">4+1</option><option value="5">5+1 ve üstü</option></select></label>
           <label>Brüt m²<input id="m2" type="number" inputmode="numeric" min="25" max="450" value="130"></label>
-          <label class="wm">Net m² (isteğe bağlı)<input id="net" type="number" inputmode="numeric" min="20" max="400" placeholder="örn. 110"></label></div>
-          <div class="g3"><label>Banyo sayısı<select id="banyo"><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select></label>
-          <label>Balkon sayısı<select id="balkon"><option value="0">Yok</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3+</option></select></label>
-          <label class="wm">Daire tipi<select id="tip"><option value="normal">Normal</option><option value="dubleks">Dubleks</option><option value="ters">Ters dubleks</option></select></label></div>
-        </div>
-        <div class="fs"><h3><i>3</i>Bina ve kat</h3>
-          <div class="g3"><label>Bina yaşı (yıl)<input id="yas" type="number" inputmode="numeric" min="0" max="80" value="10"></label>
-          <label>Bulunduğu kat<select id="kat"><option value="-1">Bodrum</option><option value="-0.5">Bahçe katı</option><option value="0">Giriş</option><option value="0.5">Yüksek giriş</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10+</option></select></label>
+          <label>Bina yaşı (yıl)<input id="yas" type="number" inputmode="numeric" min="0" max="80" value="10"></label></div>
+          <div class="g2"><label>Bulunduğu kat<select id="kat"><option value="-1">Bodrum</option><option value="-0.5">Bahçe katı</option><option value="0">Giriş</option><option value="0.5">Yüksek giriş</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10+</option></select></label>
           <label class="wm">Binadaki kat sayısı<input id="topkat" type="number" inputmode="numeric" min="1" max="30" value="5"></label></div>
-          <div class="g2"><label>Asansör<select id="asansor"><option value="1">Var</option><option value="0">Yok</option></select></label>
+          <p class="fnot">Bu iki bölüm değerleme için yeterlidir. Aşağıdaki ayrıntılar tahmini daha isabetli yapar.</p>
+        </div>
+        <details class="fdet">
+          <summary><span class="fdt"><b>Ayrıntılar</b><small>İsteğe bağlı · net m², banyo, ısınma, cephe, olanaklar, tapu</small></span><span class="fdc" aria-hidden="true"></span></summary>
+          <div class="fdb">
+        <div class="fs"><h3><i>3</i>Daire ayrıntıları</h3>
+          <div class="g3"><label class="wm">Net m² (isteğe bağlı)<input id="net" type="number" inputmode="numeric" min="20" max="400" placeholder="örn. 110"></label>
+          <label>Banyo sayısı<select id="banyo"><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select></label>
+          <label>Balkon sayısı<select id="balkon"><option value="0">Yok</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3+</option></select></label></div>
+          <div class="g3"><label class="wm">Daire tipi<select id="tip"><option value="normal">Normal</option><option value="dubleks">Dubleks</option><option value="ters">Ters dubleks</option></select></label>
+          <label>Asansör<select id="asansor"><option value="1">Var</option><option value="0">Yok</option></select></label>
           <label>Isınma<select id="isinma"><option value="kombi">Doğalgaz kombi</option><option value="merkezi">Merkezi / pay ölçer</option><option value="yerden">Yerden ısıtma</option><option value="soba">Soba</option><option value="klima">Klima / elektrik</option></select></label></div>
         </div>
         <div class="fs"><h3><i>4</i>Cephe ve çevre</h3>
@@ -349,6 +354,8 @@ html{scroll-padding-top:calc(var(--hdrH,72px) + 12px)}
           <label>İskân<select id="iskan"><option value="1">Var</option><option value="0">Yok</option></select></label>
           <label>Krediye uygun mu?<select id="kredi"><option value="1">Evet</option><option value="0">Hayır</option></select></label></div>
         </div>
+          </div>
+        </details>
         <button class="btn" id="calc" type="button">Değerimi hesapla <svg class="ico"><use href="#i-arrow"/></svg></button>
       </form>
       <div class="side">
@@ -512,7 +519,7 @@ html{scroll-padding-top:calc(var(--hdrH,72px) + 12px)}
     <div class="steps">
       <div><h3>Piyasa verisi toplanır</h3><p>Tokat'taki satılık daire kayıtları mahalle, metrekare, oda, bina yaşı, kat, cephe, ısınma ve tapu bilgileriyle derlenir. Tekrarlar ve gerçek dışı fiyatlar ayıklanır.</p></div>
       <div><h3>Mahalle değeri ayrıştırılır</h3><p>Bir mahallenin pahalı görünmesinin nedeni yeni binalar olabilir. Model mahalle, yaş, kat ve büyüklük etkisini aynı anda ölçer; mahallenin kendi değeri ortaya çıkar.</p></div>
-      <div><h3>Emsal araştırması yapılır</h3><p>Dairenize en çok benzeyen 12 kayıt seçilir; her biri, sizin dairenizin yaşına, katına ve özelliklerine göre yeniden fiyatlanır.</p></div>
+      <div><h3>Emsal araştırması yapılır</h3><p>Dairenize en çok benzeyen kayıtlar karşılaştırılır; her biri, sizin dairenizin yaşına, katına ve özelliklerine göre yeniden fiyatlanır.</p></div>
       <div><h3>Satış değerine çevrilir</h3><p>İlan fiyatları pazarlık payı içerir. Sonuç bu pay düşülerek gerçekçi bir satış değeri aralığı olarak verilir.</p></div>
     </div>
     <div id="satisDog"></div>
@@ -536,7 +543,7 @@ html{scroll-padding-top:calc(var(--hdrH,72px) + 12px)}
 
 <!-- HAKKIMIZDA -->
 <section data-view="hakkimizda" hidden>
-  <div class="phead"><div class="wrap"><div class="crumb"><a href="#ana-sayfa">Ana sayfa</a> / Hakkımızda</div><h1>Tokat'ta fiyat tahminle değil, veriyle belirlensin</h1></div></div>
+  <div class="phead"><div class="wrap"><div class="crumb"><a href="#ana-sayfa">Ana sayfa</a> / Hakkımızda</div><h1>Tokat'ta ev fiyatını veriye dayalı tahminle görün</h1></div></div>
   <div class="wrap band" style="max-width:860px">
     <p style="font-size:19px;color:var(--ink2)">Vadi Değerleme, Tokat'ta ev sahiplerinin ve alıcıların fiyat konusunda veriye dayanarak karar vermesi için kuruldu.</p>
     <p class="mut">Büyük şehirlerde gelişmiş değerleme araçları var; Tokat gibi şehirlerde ise fiyat çoğu zaman kulaktan dolma bilgiyle belirleniyor. Biz Tokat'ın mahallelerini tek tek inceleyip, herkesin ücretsiz kullanabileceği şeffaf bir fiyat endeksi ve değerleme aracı sunuyoruz.</p>
@@ -566,6 +573,272 @@ html{scroll-padding-top:calc(var(--hdrH,72px) + 12px)}
   <div class="fb"><span>© <span id="yr"></span> Vadi Değerleme</span><span>Tahminler bilgi amaçlıdır, resmi değerleme raporu yerine geçmez.</span></div>
 </div></footer>
 
+<style>
+/* ===== TASARIM SİSTEMİ T1 =====
+   Ortak bileşenlerin tek kaynaktan tanımı. Sayfa bloklarından sonra yüklenir, aynı seçicileri kullanır;
+   HTML, sınıf ve kimliklere dokunmaz. Sonuç ekranına özel stiller T2'de ele alınacaktır. */
+
+/* Tipografi ölçeği */
+body{font-size:var(--fs-base);line-height:1.6;color:var(--ink)}
+h1{font-size:var(--fs-4xl);line-height:1.05;letter-spacing:-.03em}
+h2{font-size:var(--fs-3xl);line-height:1.1;letter-spacing:-.025em}
+h3{font-size:var(--fs-xl);line-height:1.25;letter-spacing:-.012em}
+.sec-h{margin-bottom:var(--sp-8)}.sec-h p{font-size:var(--fs-lg);line-height:1.55}
+.small{font-size:var(--fs-sm)}
+.eyebrow{color:var(--ink2);font-size:var(--fs-xs);font-weight:800;letter-spacing:.08em;text-transform:uppercase;gap:10px}
+.eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--red);flex:none}
+
+/* Bağlantılar ve odak: kırmızı yalnızca marka ve ana eylemde */
+a{color:var(--ink);text-decoration-color:rgba(225,10,10,.45);text-decoration-thickness:1.5px;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.chips input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+
+/* Butonlar */
+.btn{min-height:48px;padding:0 22px;border-radius:var(--r-md);font-weight:700;letter-spacing:-.005em;box-shadow:0 1px 2px rgba(16,24,40,.08),0 6px 16px -8px rgba(225,10,10,.45);transition:background .15s var(--ease),box-shadow .15s var(--ease),transform .15s var(--ease)}
+.btn:hover{background:var(--red2);transform:none;box-shadow:0 1px 2px rgba(16,24,40,.08),0 8px 20px -8px rgba(225,10,10,.5)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line2);box-shadow:var(--sh-1)}
+.btn.ghost:hover{background:var(--s1);border-color:var(--ink);box-shadow:var(--sh-1)}
+.btn.light{background:#fff;color:var(--ink);box-shadow:none}
+.btn.light:hover{background:var(--s2);box-shadow:none}
+
+/* Form alanları */
+input,select,textarea{border-radius:var(--r-md);border-color:var(--line)}
+input:hover,select:hover{border-color:var(--line2)}
+input:focus,select:focus{border-color:var(--navy3);box-shadow:0 0 0 4px rgba(30,42,74,.1)}
+.ck input{accent-color:var(--navy)}
+
+/* Kartlar: tek kenarlık, tek köşe, tek hafif gölge */
+.st,.mc,.ilce div,.faq details,.stats{border:1px solid var(--line);box-shadow:var(--sh-1)}
+.st{border-radius:var(--r);padding:var(--sp-6)}
+.mc{border-radius:var(--r);padding:18px var(--sp-5)}
+.mc:hover{border-color:var(--line2);box-shadow:var(--sh);transform:translateY(-2px)}
+.faq details{border-radius:var(--r-md)}
+.sbox{border-radius:var(--r-lg);box-shadow:var(--sh-3),0 0 0 1px var(--line)}
+.svbox{border-radius:var(--r-lg)}
+.st .ic,.fcard .ic,.report .rh .av{background:var(--navybg);color:var(--navy3)}
+
+/* Etiket ve göstergeler: veride kırmızı yerine nötr tonlar */
+.pill.dn{background:var(--s2);color:var(--ink2)}
+.rbar.me i b{background:var(--navy3)}
+.cbar i.me{background:var(--navy3)}
+.cbl li b{color:var(--ink);font-weight:800}
+.li .go{color:var(--ink2)}
+.quick .qhint .ico{color:var(--mut)}
+.quick .qs b.r{color:var(--ink)}
+.nsb button[aria-selected=true]{border-color:var(--navy3);box-shadow:0 0 0 3px rgba(30,42,74,.1)}
+.nsb button[aria-selected=true] .ico{color:var(--navy3)}
+
+/* Koyu zeminler: kırmızı ışıltı daha sakin */
+.hero{background:radial-gradient(900px 500px at 85% 10%,rgba(225,10,10,.2),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(70,90,180,.22),transparent 60%),var(--navy)}
+.cta{background:radial-gradient(600px 300px at 100% 0%,rgba(225,10,10,.28),transparent 60%),var(--navy);border-radius:var(--r-xl)}
+.phead{background-image:radial-gradient(700px 300px at 90% 0,rgba(225,10,10,.2),transparent 60%)}
+.sellf,.alf{background-image:radial-gradient(500px 240px at 100% 0,rgba(225,10,10,.3),transparent 60%)}
+
+/* Başlık ve menü */
+header{background:rgba(11,16,32,.94);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{min-height:68px;gap:20px}
+.logo{gap:12px}
+.menu{gap:2px}
+.menu a{position:relative;font-size:14.5px;padding:10px 12px;border-radius:var(--r-sm);color:rgba(255,255,255,.78)}
+.menu a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.menu a[aria-current=page]{color:#fff;background:transparent}
+.menu a[aria-current=page]:not(.btn)::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:#fff}
+.menu .btn{margin-left:12px;min-height:42px;padding:0 18px;border-radius:var(--r-sm);font-size:14.5px;box-shadow:none}
+.menu .btn:hover{background:var(--red2)}
+.burger{width:44px;height:44px;border-radius:var(--r-md);border:1px solid rgba(255,255,255,.18);line-height:1;cursor:pointer}
+.burger:hover{background:rgba(255,255,255,.06)}
+@media(max-width:1180px){
+  .menu{top:68px;gap:0;padding:6px max(5vw,18px) 20px;box-shadow:0 24px 40px -20px rgba(0,0,0,.55)}
+  .menu a{display:flex;align-items:center;min-height:50px;padding:0 4px;font-size:16px;border-radius:0}
+  .menu a:not(.btn){border-bottom:1px solid rgba(255,255,255,.07)}
+  .menu a:hover{background:transparent}
+  .menu a[aria-current=page]:not(.btn)::after{left:auto;right:4px;top:50%;bottom:auto;width:6px;height:6px;margin-top:-3px;border-radius:50%}
+  .menu .btn{margin:14px 0 0;min-height:50px;justify-content:center;border-radius:var(--r-md);font-size:16px}
+}
+</style>
+<style>
+/* ===== SONUÇ EKRANI T2 =====
+   Yalnızca görünüm. Değer, aralık, güven ve uyarıların anlamı ve DOM'u aynıdır; konumlar app_script'teki satır içi değerlerden gelir.
+   Renk kuralı: lacivert = veri, yeşil/amber/kırmızı = yalnızca güven ve dikkat gerektiren durumlar. */
+
+/* Hero örnek rapor: hızlı satış rakamı veri, alarm değil (app_script'teki satır içi rengi CSS ile nötrler) */
+.report b[style*="--red"]{color:var(--ink2)!important}
+
+/* Rapor kartı ve üst bölüm */
+.res{border-radius:var(--r-lg);box-shadow:var(--sh)}
+.res .rtop{background-image:radial-gradient(420px 220px at 100% 0,rgba(225,10,10,.16),transparent 60%),linear-gradient(180deg,var(--navy2),var(--navy))}
+.rpt .big{letter-spacing:-.03em}
+
+/* Güven göstergesi: renkli nokta + ton; yüksek yeşil, orta amber, düşük kırmızı (dikkat) */
+.rpt .rgv{gap:4px 10px;padding:6px 12px 6px 10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.rpt .rgv span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px;background:rgba(255,255,255,.7)}
+.rpt .rgv-y{background:rgba(95,211,162,.14);border-color:rgba(95,211,162,.38)}.rpt .rgv-y span::before{background:#5fd3a2}
+.rpt .rgv-o{background:rgba(255,190,60,.16);border-color:rgba(255,190,60,.42)}.rpt .rgv-o span::before{background:#ffbe3c}
+.rpt .rgv-d{background:rgba(225,10,10,.22);border-color:rgba(255,120,120,.5)}.rpt .rgv-d span::before{background:#ff6b6b}
+
+/* Uyarı kutusu (girilen değer düzeltildiğinde): hata değil, bilgilendirici dikkat */
+.rpt .rwarn{display:flex;gap:10px;align-items:flex-start;background:var(--warnbg);color:var(--warn);border:1px solid rgba(181,71,8,.22);border-radius:var(--r-md);font-weight:600;line-height:1.45}
+.rpt .rwarn::before{content:"!";flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--warn);color:#fff;font-size:13px;font-weight:800;line-height:20px;text-align:center}
+
+/* Bölümler */
+.rblk{border-color:var(--line);border-radius:var(--r);box-shadow:var(--sh-1)}
+.rbh h3 .ico{color:var(--navy3)}
+
+/* Değer bandı: nötr lacivert bant, noktalı piyasa değeri işareti */
+.gauge .ax{top:27px;height:6px;background:var(--s2)}
+.gauge .bd{top:19px;height:22px;border-radius:999px;background:linear-gradient(90deg,rgba(30,42,74,.08),rgba(30,42,74,.2) 50%,rgba(30,42,74,.08));border:1.5px solid rgba(30,42,74,.45)}
+.gauge .pt{top:10px;height:40px;width:3px;margin-left:-1.5px;background:var(--navy)}
+.gauge .pt::before{content:"";position:absolute;left:50%;top:-4px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 3px #fff}
+.gauge .lb{color:var(--ink2);font-weight:700}
+.rng3 div{border:1px solid var(--line);background:#fff}
+.rng3 .mid{border-color:var(--navy);background:var(--navy)}
+
+/* Hızlı satış: alternatif senaryo kartı (kırmızı alarm yerine nötr, kesik çerçeve) */
+.rfast{background:#fff;border:1.5px dashed var(--line2);border-radius:var(--r)}
+.rfast .ic{background:var(--navybg);color:var(--navy3)}
+.rfast .v{color:var(--ink)}
+
+/* Fiyatı etkileyen özellikler: düşüren etki amber, artıran yeşil, nötr gri */
+.fx{border-left-width:3px}
+.fx.n{border-left-color:var(--warn)}
+.fx .dn{color:var(--warn);background:var(--warnbg)}
+
+/* Kaynak ve tarih bilgisi: dar kutular yerine her genişlikte okunaklı liste */
+.rmeta{grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r-md)}
+.rmeta div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 14px}
+.rmeta div:last-child{border-bottom:0}
+.rmeta b{text-align:right}
+
+/* Paylaş ve bilgilendirme notu */
+.sharebtn{border-radius:var(--r-md);border-color:var(--line2)}
+.sharebtn .ico{color:var(--navy3)}
+.rdisc{background:var(--s1);border-left:3px solid var(--line2);border-radius:var(--r-sm);padding:10px 14px}
+
+/* Düşük güven bloğu (fiyat gösterilmediğinde): dikkat çeken ama sakin amber zemin */
+.rlowb{background:var(--warnbg);border-color:rgba(181,71,8,.22)}
+</style>
+<style>
+/* ===== FORM T3 =====
+   Temel bilgiler her zaman açık; isteğe bağlı ayrıntılar <details> içinde. Alanlar, kimlikler ve varsayılanlar aynıdır;
+   JS alanları kimlikle okuduğu için kapalı bölümdeki değerler de hesaba girer. */
+.ftemel{border-color:var(--line2)}
+.fnot{margin:0;font-size:var(--fs-sm);color:var(--mut);line-height:1.5}
+.fdet{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-1)}
+.fdet>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:14px 22px;cursor:pointer;border-radius:18px;-webkit-tap-highlight-color:transparent}
+.fdet>summary::-webkit-details-marker{display:none}
+.fdet>summary:hover{background:var(--s1)}
+.fdet>summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.fdet[open]>summary{border-bottom:1px solid var(--line);border-radius:18px 18px 0 0}
+.fdt{display:grid;gap:2px}
+.fdt b{font-size:17px;color:var(--ink);letter-spacing:-.01em}
+.fdt small{font-size:var(--fs-sm);font-weight:500;color:var(--mut);line-height:1.4}
+.fdc{position:relative;flex:none;width:34px;height:34px;border-radius:var(--r-sm);background:var(--s2)}
+.fdc::before{content:"";position:absolute;left:50%;top:44%;width:8px;height:8px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:translate(-50%,-50%) rotate(45deg);transition:transform .2s var(--ease)}
+.fdet[open] .fdc::before{top:56%;transform:translate(-50%,-50%) rotate(-135deg)}
+.fdb{display:grid}
+.fdet .fs{border:0;border-radius:0;box-shadow:none;background:transparent;border-bottom:1px solid var(--line)}
+.fdet .fs:last-child{border-bottom:0}
+.vgrid .fdet .fs:first-child{box-shadow:none}
+.fdet .fs:first-child .g3:nth-of-type(2){grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.5fr)}
+.fdet .fs h3{font-size:16px;border-bottom:0;padding-bottom:0}
+.fdet .fs h3 i{background:var(--s2);color:var(--ink2)}
+.ck{min-height:44px}
+.form .chips span{min-height:44px}
+@media(max-width:960px){
+  #calc{position:sticky;bottom:12px;z-index:6;box-shadow:0 0 0 12px rgba(246,247,251,.96),0 18px 34px -8px rgba(11,16,32,.4)}
+  html{scroll-padding-bottom:96px}
+}
+@media(max-width:820px){
+  .form input,.form select{font-size:16px}
+  .ftemel .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ftemel .g2.fkonum{grid-template-columns:minmax(0,1fr)}
+  .ftemel .wm{grid-column:auto}
+  .ftemel .g3>label:nth-child(3){grid-column:1/-1}
+  .fdet>summary{padding:14px 16px}
+  .fdet .fs:first-child .g3:nth-of-type(2){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fdet .fs:first-child .g3:nth-of-type(2)>label:last-child{grid-column:1/-1}
+}
+</style>
+<style>
+/* ===== ANA SAYFA T4 =====
+   Yalnızca ana sayfa ([data-view="ana-sayfa"]) görünümü: aralıklar, örnek rapor notu, mobilde sıkı kartlar.
+   HTML kimlikleri, sınıfları ve JavaScript dokunulmadı. */
+[data-view="ana-sayfa"] .band{padding-block:clamp(40px,5.5vw,72px)}
+[data-view="ana-sayfa"] .sec-h{margin-bottom:24px}
+[data-view="ana-sayfa"] .float2{display:none}
+[data-view="ana-sayfa"] .rnote{margin:16px 4px 0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.66);max-width:52ch}
+[data-view="ana-sayfa"] .st{padding:22px}
+[data-view="ana-sayfa"] .st h3{margin-bottom:8px}
+[data-view="ana-sayfa"] .wrap[style*="padding-top:28px"]{padding-top:20px!important}
+@media(max-width:560px){
+ [data-view="ana-sayfa"] .band{padding-block:36px}
+ [data-view="ana-sayfa"] .sec-h{margin-bottom:18px}[data-view="ana-sayfa"] .sec-h p{font-size:15px}
+ [data-view="ana-sayfa"] .steps3{gap:10px}
+ [data-view="ana-sayfa"] .st{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;align-items:start;padding:16px}
+ [data-view="ana-sayfa"] .st::before{content:none}
+ [data-view="ana-sayfa"] .st .ic{width:40px;height:40px;border-radius:12px;margin:0;grid-row:span 2}
+ [data-view="ana-sayfa"] .st h3{font-size:16px;margin:2px 0 2px}[data-view="ana-sayfa"] .st p{font-size:14px;line-height:1.5}
+ [data-view="ana-sayfa"] .mprev{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ [data-view="ana-sayfa"] .mc{padding:12px 12px 14px;gap:2px}
+ [data-view="ana-sayfa"] .mc .top{flex-direction:column;align-items:flex-start;gap:4px}[data-view="ana-sayfa"] .mc .top b{font-size:14px}
+ [data-view="ana-sayfa"] .mc b.p{font-size:18px}
+ [data-view="ana-sayfa"] .ilce{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ [data-view="ana-sayfa"] .ilce div{padding:9px 10px;font-size:14px}
+ [data-view="ana-sayfa"] .faq summary{font-size:15px}
+ [data-view="ana-sayfa"] .rnote{margin:12px 0 0}
+ [data-view="ana-sayfa"] .cta .btn{flex:1 1 100%}
+}
+</style>
+<style>
+/* ===== DİĞER SAYFALAR VE OFİS PANELİ T5 =====
+   Yalnızca görünüm: iç sayfa başlıkları, yöntem sayfası genişlikleri, örnek rapor etiket sütunu,
+   mobil özet kutuları ve bütçe kartları. HTML, kimlik, sınıf ve JavaScript dokunulmadı. */
+.rbar{grid-template-columns:96px minmax(0,1fr) 92px}
+.phead h1{font-size:clamp(28px,3.6vw,42px);line-height:1.1;margin-bottom:12px}
+.phead p{font-size:16px;line-height:1.6}
+[data-view="nasil-hesapliyoruz"] .steps,[data-view="nasil-hesapliyoruz"] #satisDog,[data-view="nasil-hesapliyoruz"] .ftab{max-width:860px}
+[data-view="nasil-hesapliyoruz"] .svbox{margin:24px 0 0}
+[data-view="nasil-hesapliyoruz"] .ftab h2{font-size:20px!important}
+@media(max-width:560px){
+ .phead p{font-size:15px}
+ .pstats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+ .pstats div{padding:10px 14px}.pstats div:first-child{grid-column:1/-1}
+ .pstats b{font-size:19px}.pstats span{font-size:12px}
+ .mstat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+ .mstat div{padding:10px 14px}.mstat div:first-child{grid-column:1/-1}
+ .mstat b{font-size:19px}.mstat span{font-size:12px}
+ .bcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .bc{padding:12px;gap:3px}.bc .t{flex-wrap:wrap;gap:4px}.bc .t b{font-size:14px}
+ .bc .m2{font-size:20px}.bc .m2 small{font-size:12px}.bc .small{font-size:12px;line-height:1.4}
+}
+</style>
+
+<style>
+/* ===== YAZDIRMA VE DOKUNMA T6 =====
+   Mobilde mahalle ok düğmesi 44×44 dokunma alanı. Yazdırmada yalnızca değerleme raporu, A4.
+   HTML, kimlik, sınıf ve JavaScript dokunulmadı. */
+@media(max-width:960px){.cbt{width:44px;top:3px;bottom:3px;right:3px}}
+@media print{
+ @page{size:A4 portrait;margin:12mm 12mm 14mm}
+ *,*::before,*::after{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important;animation:none!important;transition:none!important}
+ html,body{background:#fff!important;scroll-padding:0}
+ body{font-size:12pt}
+ header{position:static!important;background:#fff!important;border:0!important;box-shadow:none!important}
+ header .nav{min-height:0;padding:0 0 10px;border-bottom:1px solid #d9dde3}
+ header nav,header button,footer{display:none!important}
+ header .logo{color:#0f172a!important}
+ [data-view="degerini-ogren"] .phead,[data-view="degerini-ogren"] #vf,#nstep,#sf,#lf,.rshare{display:none!important}
+ [data-view="degerini-ogren"]>.wrap{padding:12px 0 0!important;max-width:none!important;width:auto!important}
+ [data-view="degerini-ogren"] .vgrid{display:block!important;margin-top:0!important}
+ [data-view="degerini-ogren"] .side{position:static!important;top:auto!important;width:auto!important;max-width:none!important}
+ #res .res{border:0!important;background:none!important}
+ #res .rtop{break-inside:avoid;page-break-inside:avoid}
+ #res .rblk,#res .rfast,#res .rmeta,#res .rdisc,#res .ebar,#res .rbars{break-inside:avoid;page-break-inside:avoid}
+ #res h2,#res h3{break-after:avoid;page-break-after:avoid}
+ a[href]::after{content:none!important}
+}
+</style>
 <script>
 {
 /* ===== AYARLAR — burayı düzenleyin ===== */
@@ -600,7 +873,7 @@ $('#yr').textContent=new Date().getFullYear();
 $('#heroAvg').textContent=fmt(avg);
 
 {const rk=[...PUB].filter(m=>D.m[m][1]>=8).sort((a,b)=>D.m[b][0]-D.m[a][0]).slice(0,6);const mx=D.m[rk[0]][0];
-$('#mprev').innerHTML=rk.map(m=>{const d=Math.round((D.m[m][0]/D.g-1)*100);return `<a class="mc" href="#mahalle-${slug(m)}"><div class="top"><b>${esc(m)}</b><span class="pill ${d>=0?'up':'dn'}">${d>=0?'+':''}${d}% ort.</span></div><b class="p num">${fmt(D.m[m][0]*P)}<span class="small mut" style="font-weight:600"> /m²</span></b><div class="tr"><i style="width:${(D.m[m][0]/mx*100).toFixed(1)}%"></i></div></a>`}).join('');}
+$('#mprev').innerHTML=rk.map(m=>{const d=Math.round((D.m[m][0]/D.g-1)*100);return `<a class="mc" href="#mahalle-${slug(m)}"><div class="top"><b>${esc(m)}</b><span class="pill ${d>=0?'up':'dn'}">ort. ${d>=0?'+':'-'}%${Math.abs(d)}</span></div><b class="p num">${fmt(D.m[m][0]*P)}<span class="small mut" style="font-weight:600"> /m²</span></b><div class="tr"><i style="width:${(D.m[m][0]/mx*100).toFixed(1)}%"></i></div></a>`}).join('');}
 if(AYAR.telefon)$('#lCall').innerHTML=`Dilerseniz doğrudan arayın: <a href="tel:${AYAR.telefon.replace(/\s/g,'')}">${esc(AYAR.telefon)}</a>`;
 $('#fTel').innerHTML=AYAR.telefon?`<a href="tel:${AYAR.telefon.replace(/\s/g,'')}">${esc(AYAR.telefon)}</a>`:'';
 $('#pN').textContent=PUB.length;if(D.sv){const v=D.sv;$('#satisDog').innerHTML=`<div class="svbox"><div class="eyebrow">Gerçek satış verileriyle bölgesel kalibrasyon</div><h2>Mahalle değerleri, Vadi Emlak'ın gerçekleşmiş satışlarıyla ince ayarlanır</h2><p>Vadi Emlak'ın ${esc(v.donem)} döneminde tamamladığı ${v.toplam} satış incelendi. Brüt m² bilgisi eksiksiz olan ${v.n} Merkez daire satışı, ilgili mahallelerin m² değerlerini hafifçe düzeltmek için kullanıldı. Satışlar tek tek emsal olarak kullanılmaz ve sitede gösterilmez; burada yalnızca özet sonuçlar yer alır.</p><div class="svg4"><div><b class="num">${v.toplam}</b><span>satış incelendi</span></div><div><b class="num">${v.n}</b><span>satış kalibrasyonda kullanıldı</span></div><div><b class="num">%${(v.pz*100).toFixed(0)}</b><span>ilan fiyatından tipik pazarlık</span></div><div><b class="num">${v.gun} gün</b><span>tipik satış süresi</span></div></div><p class="small mut" style="margin:14px 0 0"><b>Tahmin doğruluğu ölçümü:</b> Kalibrasyondan önce bu ${v.n} satışın her biri için sistem yalnızca mahalle, brüt m², bina yaşı ve kat bilgisiyle fiyat tahmin etti; tahminler gerçek satış bedelinden tipik olarak %${Math.round(v.mape*100)} saptı (ortanca mutlak sapma). Ölçüm küçük bir örneklemle yapıldı ve aynı satışlar sonra kalibrasyonda kullanıldığı için bağımsız bir doğrulama değildir. Yeni satış verisi eklendiğinde ölçüm yeniden yapılabilir.</p></div>`}
@@ -639,7 +912,7 @@ function hQuick(final){const q=$('#hQuick');const mah=hResolve(),oda=$('#hOda').
   if(!m2&&!oda){hint(final?'Oda sayısını ya da m²\'yi girin.':'Şimdi oda sayısını ya da m²\'yi girin.',final);return null}
   const mm=Math.min(450,Math.max(25,m2||TYPM2[oda]));const il=$('#hIl').value;
   const v=engine(dx(il,mah,mm,10,'Ara kat',oda?+oda:undefined));
-  q.innerHTML=v.kesin===false?`<div class="qs"><span>${esc(mah)} · ${oda?odaTxt[oda]+' · ':''}${mm} m²</span><b>Veri sınırlı</b></div><span class="qn">Bu bölgede güvenilir online tahmin için yeterli kayıt yok. “Detaylı rapor al” ile ücretsiz ekspertiz isteyebilirsiniz.</span>`:`<div class="qs"><span>${esc(mah)} · ${oda?odaTxt[oda]+' · ':''}${mm} m²</span><span class="qv num">${mil(v.lo)} – ${mil(v.hi)} M ₺</span></div><div class="qs"><span>En olası</span><b class="num">${fmt(v.pt)}</b></div><div class="qs"><span>Hızlı satış</span><b class="num r">${fmt(v.pt*(1-AYAR.hizliSatis))}</b></div><span class="qn">10 yaşında, ara kattaki bir daire varsayımıyla. Bina yaşı, kat, cephe ve diğer özelliklerle kesin rapor için “Detaylı rapor al”a basın.</span>`;
+  q.innerHTML=v.kesin===false?`<div class="qs"><span>${esc(mah)} · ${oda?odaTxt[oda]+' · ':''}${mm} m²</span><b>Veri sınırlı</b></div><span class="qn">Bu bölgede güvenilir online tahmin için yeterli kayıt yok. “Detaylı rapor al” ile ücretsiz ekspertiz isteyebilirsiniz.</span>`:`<div class="qs"><span>${esc(mah)} · ${oda?odaTxt[oda]+' · ':''}${mm} m²</span><span class="qv num">${mil(v.lo)} – ${mil(v.hi)} M ₺</span></div><div class="qs"><span>En olası</span><b class="num">${fmt(v.pt)}</b></div><div class="qs"><span>Hızlı satış</span><b class="num r">${fmt(v.pt*(1-AYAR.hizliSatis))}</b></div><span class="qn">10 yaşında, ara kattaki bir daire varsayımıyla. Bina yaşı, kat, cephe ve diğer özelliklerle ayrıntılı rapor için “Detaylı rapor al”a basın.</span>`;
   return{il,mah,oda,mm}}
 hFill();
 $('#hIl').addEventListener('change',()=>{hFill();if(!hList().includes(hResolve()||''))$('#hMah').value='';hQuick()});
@@ -774,7 +1047,7 @@ function run(){
   const lowBlk=`<section class="rblk rlowb"><div class="rbh"><h3>Neden fiyat gösterilmiyor?</h3><p>${neden(E,il)}</p><p>Az veriyle üretilen bir rakam sizi yanıltabilir. Danışmanımız dairenizi yerinde görüp bölgedeki gerçek satışlarla karşılaştırarak ücretsiz değerleme yapar.</p></div><button type="button" class="btn" id="lowCta">Ücretsiz ekspertiz iste</button></section>`;
   const mn=lo*.85,mx=hi*1.08,X=v=>((v-mn)/(mx-mn)*100).toFixed(2)+'%';
   const fy=yasF(x.yas),fk=D.k[x.kg],fs=D.s[m2G(x.m2)];
-  const L=[il==='Merkez'?['Mahalle',`${esc(x.mah)}, Tokat Merkez ortalamasına göre ${base>=D.g?'daha değerli':'daha uygun'} bir bölge.`,eff(base/D.g)]:['İlçe',`${il} ortalamasıyla hesaplandı (beta: veri sınırlı).`,eff(base/D.g)],
+  const L=[il==='Merkez'?['Mahalle',`${esc(x.mah)}, Tokat Merkez ortalamasına göre ${base>=D.g?'daha değerli':'daha uygun'} bir bölge.`,eff(base/D.g)]:['İlçe',`${il} ortalamasıyla hesaplandı (beta: veri sınırlı).`,Number.isFinite(base/D.g)?eff(base/D.g):'<span class="nt">Veri sınırlı</span>'],
     ['Bina yaşı',x.yas==null?'Bina yaşı girilmedi; Tokat ortalaması kullanıldı ve değer aralığı genişletildi.':x.yas<=1?'Sıfır bina; en yüksek değer grubunda.':x.yas<=10?`${x.yas} yaşında; genç bina.`:`${x.yas} yaşında; yaş arttıkça m² değeri düşer.`,eff(fy)],
     ['Kat',`${x.kat<=-1?'Bodrum':x.kat===-0.5?'Bahçe katı':x.kat===0?'Giriş':x.kat===0.5?'Yüksek giriş':x.kat+'. kat'} / ${x.top} katlı bina.`,eff(fk)],
     ['Büyüklük',`${x.m2} m² brüt${x.net?', '+x.net+' m² net':''}.`,eff(fs)],
@@ -824,6 +1097,8 @@ ${kesin?`    <section class="rblk">
   try{localStorage.setItem('vd_form2',JSON.stringify(Object.fromEntries([...document.querySelectorAll('#vf select,#vf input[type=number]')].map(e=>[e.id,e.value]))))}catch(e){}
 }
 try{const s=JSON.parse(localStorage.getItem('vd_form2')||'null');if(s&&s.ilceSel&&D.il[s.ilceSel]){$('#ilceSel').value=s.ilceSel;fillMah()}if(s)Object.entries(s).forEach(([k,v])=>{const e=document.getElementById(k);if(e&&v!=null&&!(k==='mah'&&!ALL.includes(v)))e.value=v})}catch(e){}
+/* Ayrıntılar bölümü: geri yüklenen değerlerden biri varsayılandan farklıysa bölümü açık başlat (yalnızca görünüm; değerlere dokunmaz) */
+try{const d=document.querySelector('details.fdet');if(d&&[...d.querySelectorAll('select,input')].some(e=>e.type==='checkbox'?e.checked!==e.defaultChecked:e.tagName==='SELECT'?e.value!==([...e.options].find(o=>o.defaultSelected)||e.options[0]||{}).value:e.value!==e.defaultValue))d.open=true}catch(e){}
 $('#calc').addEventListener('click',()=>{run();if(innerWidth<960)$('#res').scrollIntoView({behavior:'smooth'})});
 // Aynı değerlerle ikinci kez çizim yapılmaz: alandan çıkarken (change) rapor gereksiz yenilenip raporun içindeki butona dokunuş kaybolmasın
 const vfSig=()=>[...document.querySelectorAll('#vf select,#vf input')].map(e=>e.type==='checkbox'?e.checked:e.value).join('|');let vfLast='';
@@ -1013,7 +1288,7 @@ function route(){
 }
 $('#burger').addEventListener('click',()=>{const o=$('#menu').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)});
 function heroRender(){const v=engine(dx('Merkez','Karşıyaka',130,8,'Ara kat',3));const rk=[...PUB].sort((a,b)=>D.m[b][0]-D.m[a][0]);const ri=rk.indexOf('Karşıyaka');const pe=rk.slice(Math.max(0,ri-2),ri+2);const mx=Math.max(...pe.map(x=>D.m[x][0]));
-$('#heroReport').innerHTML=`<span class="tag">Örnek rapor</span><div class="rh"><div class="av"><svg class="ico"><use href="#i-home"/></svg></div><div><b>Karşıyaka · 3+1 · 130 m²</b><div class="small mut">8 yaşında, ara kat</div></div></div><div class="small mut">Piyasa fiyatı</div><div class="val num">${fmt(v.pt)}</div><div class="small mut" style="margin-top:2px">Hızlı satış fiyatı: <b style="color:var(--red)">${fmt(v.pt*(1-AYAR.hizliSatis))}</b></div><div class="rbars">${pe.map(x=>`<div class="rbar ${x==='Karşıyaka'?'me':''}"><span>${esc(x)}</span><i><b style="width:${(D.m[x][0]/mx*100).toFixed(1)}%"></b></i><span class="num" style="text-align:right">${Math.round(D.m[x][0]*P/1000)}B ₺/m²</span></div>`).join('')}</div>`;}
+$('#heroReport').innerHTML=`<span class="tag">Örnek rapor</span><div class="rh"><div class="av"><svg class="ico"><use href="#i-home"/></svg></div><div><b>Karşıyaka · 3+1 · 130 m²</b><div class="small mut">8 yaşında, ara kat</div></div></div><div class="small mut">Piyasa fiyatı</div><div class="val num">${fmt(v.pt)}</div><div class="small mut" style="margin-top:2px">Hızlı satış fiyatı: <b style="color:var(--red)">${fmt(v.pt*(1-AYAR.hizliSatis))}</b></div><div class="rbars">${pe.map(x=>`<div class="rbar ${x==='Karşıyaka'?'me':''}"><span>${esc(x)}</span><i><b style="width:${(D.m[x][0]/mx*100).toFixed(1)}%"></b></i><span class="num" style="text-align:right">${Math.round(D.m[x][0]*P/1000)} bin ₺/m²</span></div>`).join('')}</div>`;}
 heroRender();
 addEventListener('hashchange',route);route();
 }
